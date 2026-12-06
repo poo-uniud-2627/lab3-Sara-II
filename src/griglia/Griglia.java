@@ -2,12 +2,22 @@ package griglia;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Iterator;
+import java.lang.Iterable;
 
 /**
  * Una griglia di righe x colonne caselle per qualunque tipo di valore.
  * Ogni casella e' vuota o contiene un valore di tipo T.
  */
-public class Griglia<T> {
+public class Griglia<T> implements Iterable<T> {
+
+ /** I valori delle caselle piene, riga per riga, da sinistra a destra (per il for). Ogni chiamata dà un iteratore
+     *  nuovo, che parte dalla prima casella piena. */
+    @Override 
+    public Iterator<T> iterator(){
+        return caselle.stream().filter(x -> x != null).iterator();
+
+    }
 
     private final int righe;
     private final int colonne;
